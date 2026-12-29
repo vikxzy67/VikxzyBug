@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VikzyCrash</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#000;color:white;overflow-x:hidden}
+#particles{position:fixed;inset:0;z-index:0;pointer-events:none}
+nav,.tabs,.content,footer{position:relative;z-index:1}
+@keyframes grad{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 5px rgba(255,0,0,.7))}50%{filter:drop-shadow(0 0 18px rgba(255,0,0,1))}}
+@keyframes shine{from{left:-100%}to{left:200%}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes ping{0%{transform:translate(-50%,-50%) scale(.5);opacity:1}100%{transform:translate(-50%,-50%) scale(1.6);opacity:0}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+#splash{position:fixed;inset:0;background:#000;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:out .5s 2.2s forwards}
+@keyframes out{to{opacity:0;visibility:hidden}}
+#splash .big{font-size:48px;font-weight:900;letter-spacing:1px;background:linear-gradient(90deg,#ff0000,#fff,#ff0000,#fff);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:grad 1.2s linear infinite}
+#splash .ring{width:92px;height:92px;border:3px solid #222;border-top:3px solid #ff0000;border-radius:50%;animation:spin 1s linear infinite;margin-bottom:16px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:rgba(0,0,0,.85);backdrop-filter:blur(10px);position:sticky;top:0;z-index:99;border-bottom:1px solid #222}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-img{width:40px;height:40px;border-radius:12px;overflow:hidden;border:2px solid #ff0000;animation:glow 2s infinite;background:#111;display:flex;align-items:center;justify-content:center;font-size:20px}
+.logo-txt b{font-size:22px;letter-spacing:1px;background:linear-gradient(90deg,#fff,#ff0000,#fff);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:grad 2s linear infinite}
+.logo-txt small{display:block;font-size:8px;letter-spacing:4px;color:#ff0000;font-weight:900}
+.tabs{display:flex;gap:8px;padding:14px 18px}
+.tabs button{flex:1;padding:12px;border-radius:20px;border:none;font-weight:900;font-size:12px;cursor:pointer}
+.tabOn{background:white;color:black}.tabOff{background:#1a1a1a;color:#ccc}
+.content{padding:0 18px 30px;animation:fadeUp .4s ease}
+.danger{color:#ff0000;font-weight:900;animation:blink 1s infinite;text-align:center;margin:8px 0;font-size:13px}
+.box{background:#0d0d0d;border:1px solid #222;border-radius:20px;padding:16px;margin-top:10px}
+label{font-size:11px;color:#888;font-weight:800}
+input,textarea{width:100%;padding:13px;border-radius:12px;background:#111;border:1px solid #333;color:white;outline:none;margin:6px 0 12px}
+textarea{height:64px;resize:none}
+.btn{width:100%;padding:15px;border:none;border-radius:13px;font-weight:900;font-size:14px;cursor:pointer;position:relative;overflow:hidden;margin-bottom:10px}
+.btn::after{content:'';position:absolute;top:0;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);animation:shine 2.5s infinite}
+.btn:active{animation:shake .2s}
+#map{position:relative;height:250px;background:#0a1a0a;border:1px solid #2a4a2a;border-radius:14px;overflow:hidden;margin-top:12px;display:none;background-image:linear-gradient(#1a2a1a 1px,transparent 1px),linear-gradient(90deg,#1a2a1a 1px,transparent 1px);background-size:25px 25px}
+#dot{position:absolute;width:18px;height:18px;background:#ff0000;border-radius:50%;box-shadow:0 0 22px #ff0000;transition:1s;top:50%;left:50%}
+#ring{position:absolute;width:50px;height:50px;border:2px solid #ff0000;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);animation:ping 1s infinite}
+#hasil{display:none;text-align:center;margin-top:12px;background:#111;border:1px solid #333;padding:14px;border-radius:14px}
+#bar{width:100%;height:12px;background:#222;border-radius:20px;overflow:hidden;margin:10px 0}
+#fill{height:100%;width:0%;background:linear-gradient(90deg,#ff0000,#fff);transition:.3s}
+footer{text-align:center;color:#555;font-size:11px;margin-top:20px;line-height:1.6}
+</style>
+</head>
+<body>
+<canvas id="particles"></canvas>
+<div id="splash"><div class="ring"></div><div class="big">VIKZYCRASH</div><p style="color:#888;letter-spacing:3px;font-size:11px;margin-top:8px">PRANK SYSTEM • FAKE ONLY</p><p style="color:#ff0000;font-size:11px;margin-top:6px;font-weight:900">LOADING SYSTEM...</p></div>
+
+<nav>
+<div class="logo"><div class="logo-img">💥</div><div class="logo-txt"><b>VIKZYCRASH</b><small>PRANK SYSTEM</small></div></div>
+<div style="color:#00ff00;font-size:12px;font-weight:900">● ONLINE</div>
+</nav>
+
+<div class="tabs">
+<button id="t1" class="tabOn" onclick="show('bug')">💥 BUG PRANK</button>
+<button id="t2" class="tabOff" onclick="show('gps')">📡 GPS VISUAL</button>
+</div>
+
+<div class="content" id="page-bug">
+<div class="danger">⚠ FAKE ONLY - TIDAK MERUSAK HP ⚠</div>
+<div class="box">
+<h3>🎯 TARGET PRANK</h3>
+<label>NOMOR WA TARGET</label>
+<input id="nomor" placeholder="Contoh: 62858xxxxxxx" type="tel">
+<label>KALIMAT PRANK LU</label>
+<textarea id="kalimat" placeholder="Contoh: woi hp lu kena bug vikzycrash 😂"></textarea>
+<button class="btn" style="background:#ff0000;color:white" onclick="kirim('CRASH WA')">💥 SEND BUG CRASH WA</button>
+<button class="btn" style="background:#00c853;color:white" onclick="kirim('RESET HP')">🔄 SEND BUG RESET HP</button>
+<button class="btn" style="background:#2196F3;color:white" onclick="kirim('FLASH + SUARA ANEH')">⚡ FLASH + SUARA ANEH</button>
+<button class="btn" style="background:#222;color:white;border:1px solid #444" onclick="kirim('GLOBAL PUBLIK')">🌐 BUG GLOBAL PUBLIK</button>
+<button class="btn" style="background:white;color:black" onclick="kirim('SYAM MODE')">👑 BUG SYAM MODE</button>
+<div id="hasil"><h2 id="judul">MENGIRIM...</h2><div id="bar"><div id="fill"></div></div><p id="persen">0%</p><p id="isi" style="color:#888;font-size:13px"></p></div>
+</div>
+<div class="box" style="text-align:center;color:#888;font-size:12px;line-height:1.7">Cara pake:<br>1. Isi nomor + kalimat<br>2. Pencet tombol bug<br>3. Tunjukin loading ke temen lu<br>4. Muncul "KENA PRANK 😂"</div>
+</div>
+
+<div class="content" id="page-gps" style="display:none">
+<div class="box">
+<h3>📡 GPS TRACKER - VISUAL ONLY</h3>
+<label>NOMOR TARGET (PALSU)</label>
+<input id="nomorGps" placeholder="Contoh: 62858xxxxxxx" type="tel">
+<button class="btn" style="background:white;color:black" onclick="lacak()">📡 LACAK LOKASI SEKARANG</button>
+<button class="btn" style="background:#111;color:white;border:1px solid #333" onclick="lacak()">🎲 ACAK LOKASI LAIN</button>
+<div id="map"><div id="ring"></div><div id="dot"></div></div>
+<div id="info" style="display:none;margin-top:12px;background:#111;border:1px solid #333;padding:12px;border-radius:12px;font-size:13px;line-height:1.8"></div>
+<div id="log" style="font-size:11px;color:#00ff00;margin-top:10px;font-family:monospace;line-height:1.6"></div>
+</div>
+</div>
+
+<footer>© 2026 VIKZYCRASH - BY VIKXZY<br>Semua hanya visual / prank.<br>Tidak beneran mengirim bug & tidak melacak lokasi asli.</footer>
+
+<script>
+function show(p){
+document.getElementById('page-bug').style.display=p=='bug'?'block':'none';
+document.getElementById('page-gps').style.display=p=='gps'?'block':'none';
+document.getElementById('t1').className=p=='bug'?'tabOn':'tabOff';
+document.getElementById('t2').className=p=='gps'?'tabOn':'tabOff';
+}
+function kirim(tipe){
+let no=document.getElementById('nomor').value||"62858xxxx";
+let kal=document.getElementById('kalimat').value||"kena prank vikzycrash 😂";
+let h=document.getElementById('hasil');h.style.display='block';
+document.getElementById('judul').innerText="MENGIRIM "+tipe+"...";
+let p=0,fill=document.getElementById('fill'),pers=document.getElementById('persen');
+let t=setInterval(()=>{p+=20;if(p>=100){p=100;clearInterval(t);document.getElementById('judul').innerText="😂 KENA PRANK!";document.getElementById('isi').innerText="Palsu wok! Ga ada yang kekirim ke "+no+". Kalimat '"+kal+"' cuma muncul di HP lu doang, HP temen lu aman!";navigator.vibrate&&navigator.vibrate(200);}fill.style.width=p+"%";pers.innerText=p+"%";},300);
+}
+let kota=[["Palangkaraya, Kalteng","-2.21, 113.91"],["Jakarta, Monas","-6.17, 106.82"],["Surabaya, Jawa Timur","-7.25, 112.75"],["Bandung, Jawa Barat","-6.91, 107.60"],["Medan, Sumut","3.59, 98.67"],["Banjarmasin, Kalsel","-3.32, 114.59"],["Pontianak, Kalbar","-0.02, 109.34"],["Makassar, Sulsel","-5.14, 119.42"]];
+function lacak(){
+let no=document.getElementById('nomorGps').value||"62858xxxx";
+document.getElementById('map').style.display='block';
+document.getElementById('log').innerHTML="> Menghubungkan satelit...<br>> Mencari nomor "+no+"...<br>> Sinyal ditemukan...";
+setTimeout(()=>{
+let p=kota[Math.floor(Math.random()*kota.length)];
+let x=Math.random()*80+10,y=Math.random()*70+10;
+document.getElementById('dot').style.left=x+"%";document.getElementById('dot').style.top=y+"%";
+document.getElementById('ring').style.left=x+"%";document.getElementById('ring').style.top=y+"%";
+let inf=document.getElementById('info');inf.style.display='block';
+inf.innerHTML="<b>TARGET:</b> "+no+"<br><b>LOKASI (PALSU):</b> "+p[0]+"<br><b>KOORDINAT:</b> "+p[1]+"<br><b>STATUS:</b> <span style='color:#00ff00'>● BERGERAK</span> • Baterai 78% • Sinyal Kuat<br><b>KECEPATAN:</b> "+(Math.floor(Math.random()*30)+5)+" km/jam";
+document.getElementById('log').innerHTML+="> Lokasi palsu ditemukan: "+p[0]+"<br>> Ini hanya visual, bukan lokasi asli!";
+navigator.vibrate&&navigator.vibrate(100);
+},1000);
+}
+const c=document.getElementById('particles'),ctx=c.getContext('2d');let W,H,parts=[];
+function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
+for(let i=0;i<60;i++)parts.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2+0.5,s:Math.random()*0.5+0.2,o:Math.random()*0.5+0.2});
+(function draw(){ctx.clearRect(0,0,W,H);parts.forEach(p=>{p.y-=p.s;if(p.y<0)p.y=H;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(255,255,255,${p.o})`;ctx.fill()});requestAnimationFrame(draw)})();
+</script>
+</body>
+</html>
